@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wasm2JS Web Converter</title>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 Wasm2JS Web Converter</h1>
+      <p class="subtitle">Convert WebAssembly to JavaScript in your browser</p>
+    </header>
+
+    <div class="controls">
+      <div class="format-selector">
+        <label>Input Format:</label>
+        <div class="radio-group">
+          <label>
+            <input type="radio" name="format" value="wat" checked>
+            WAT (Text)
+          </label>
+          <label>
+            <input type="radio" name="format" value="wasm">
+            WASM (Binary)
+          </label>
+        </div>
+      </div>
+
+      <div class="optimize-selector">
+        <label>Optimize:</label>
+        <select id="optimizeLevel">
+          <option value="0">None (O0)</option>
+          <option value="1">Basic (O1)</option>
+          <option value="2" selected>Standard (O2)</option>
+          <option value="3">Full (O3)</option>
+        </select>
+      </div>
+
+      <div class="file-upload">
+        <input type="file" id="fileInput" accept=".wasm,.wat">
+        <label for="fileInput" class="file-label">📁 Load File</label>
+      </div>
+
+      <button id="convertBtn">Convert to JS</button>
+      <span class="loading" id="loading">Converting...</span>
+    </div>
+
+    <div class="editor-container">
+      <div class="editor-panel">
+        <div class="editor-header">
+          <span>Input (WAT/WASM)</span>
+        </div>
+        <textarea id="input" placeholder="Enter WebAssembly Text format (WAT) or load a .wasm file...">(module
+  (func $add (param $a i32) (param $b i32) (result i32)
+    local.get $a
+    local.get $b
+    i32.add
+  )
+  (export "add" (func $add))
+)</textarea>
+      </div>
+
+      <div class="editor-panel">
+        <div class="editor-header">
+          <span>Output (JavaScript)</span>
+          <button class="copy-btn" id="copyBtn">📋 Copy</button>
+        </div>
+        <div class="output-area" id="output">Click "Convert to JS" to see the output...</div>
+      </div>
+    </div>
+
+    <div class="status" id="status">
+      Ready. Load the wasm2js module to begin conversion.
+    </div>
+  </div>
+
+  <!-- <script src="wasm2js-web.js"></script> -->
+  <script type="module" src="src/main.js"></script>
+</body>
+
+</html>
